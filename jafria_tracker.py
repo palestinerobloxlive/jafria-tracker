@@ -104,8 +104,8 @@ with st.sidebar:
     nh, nt, nst, nu = st.text_input("Habit"), st.number_input("Target", 1, value=10), st.number_input("Step +", 1, value=1), st.text_input("Unit", "times")
     if st.button("Add Habit") and nh.strip(): data["habits"][nh.strip()] = [int(nt), nu or "times", int(nst)]; jsave(ufile(em), data); st.rerun()
     if data["habits"]:
-        rh = st.selectbox("Remove", ["..."] + list(data["habits"]))
-        if st.button("Delete") and rh != "...": del data["habits"][rh]; jsave(ufile(em), data); st.rerun()
+        rem_h = st.selectbox("Remove", ["..."] + list(data["habits"]))
+        if st.button("Delete") and rem_h != "...": del data["habits"][rem_h]; jsave(ufile(em), data); st.rerun()
 
 loc, online, cd = get_30d(city, country, sync)
 ent = loc.get(ts)
@@ -141,3 +141,4 @@ for h, (tg, un, stp) in data["habits"].items():
     if c.button(f"+{stp}", key=f"b{h}"): data["logs"][ts]["h"][h] = val + stp; jsave(ufile(em), data); st.rerun()
     st.progress(min(data["logs"][ts]["h"][h]/tg, 1.0), text=f"{data['logs'][ts]['h'][h]}/{tg} {un}")
 jsave(ufile(em), data)
+
