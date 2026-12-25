@@ -29,7 +29,7 @@ def pick_city(k, dc="Rawalpindi", dcnt="Pakistan"):
 def get_30d(city, country, force=False):
     cache, key, today = jload(CF, {}), f"{city.lower()}|{country.lower()}", datetime.now().date()
     loc = cache.get(key, {})
-                           r = requests.get("https://aladhan.com" + f"/v1/calendarByCity/{y}/{m}", params={"city": city, "country": country, "method": 0}, timeout=10).json()
+    r = requests.get("https://api.aladhan.com" + f"/v1/calendarByCity/{y}/{m}", params={"city": city, "country": country, "method": 0}, timeout=10).json()
 
     if not force and ahead >= 15: return loc, True, ahead
     ok = False
